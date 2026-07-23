@@ -4,6 +4,7 @@ import About from "./components/About";
 import Achievements from "./components/Achievements";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
+import Skills from "./components/Skills";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Achievements />
       <Experience />
       <Projects />
+      <Skills />
     </>
   );
 }
