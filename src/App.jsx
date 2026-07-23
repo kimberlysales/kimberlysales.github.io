@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Achievements from "./components/Achievements";
 import Experience from "./components/Experience";
+import Projects from "./components/Projects";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
       <About />
       <Achievements />
       <Experience />
+      <Projects />
     </>
   );
 }
