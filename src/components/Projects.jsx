@@ -1,58 +1,36 @@
 function Projects() {
     const projects = [
       {
-        title: "AI-Powered Production Triage Assistant",
-        role: "Cloud Support Engineer | System Administrator",
+        title: "Gemini AI Production Triage Assistant",
         description:
-          "Developed an internal Gemini Gem solution to improve production incident triage by analyzing historical issues, identifying similar cases, recommending resolutions, and routing incidents to the appropriate support teams.",
+          "Designed and developed an internal Gemini Gem that analyzed production tickets, identified similar historical incidents, recommended the correct support team, and surfaced previous resolutions. This significantly reduced investigation time and increased ticket resolution capacity.",
         technologies: [
-          "Google Gemini",
-          "GCP",
-          "Incident Management",
-          "Automation"
-        ],
-        impact: [
-          "Increased ticket resolution capacity from 2–3 tickets weekly to 8+ tickets weekly",
-          "Reduced investigation time by providing previous solutions and recommended ownership routing",
-          "Improved consistency in production incident handling"
+          "Gemini",
+          "Google Cloud",
+          "Automation",
+          "Jira"
         ]
       },
       {
-        title: "GCP Production Monitoring Automation",
-        role: "Cloud Operations Automation",
+        title: "Production Monitoring Automation",
         description:
-          "Built automation workflows to streamline production monitoring by integrating cloud monitoring tools, logs analysis, and notification channels to proactively detect critical issues.",
+          "Developed automation scripts that reduced manual production monitoring by approximately 90%, allowing engineers to focus on higher-value operational tasks while maintaining production reliability.",
         technologies: [
-          "Google Cloud Platform",
+          "Python",
+          "Google Cloud",
           "Cloud Monitoring",
-          "Logs Explorer",
+          "Logs Explorer"
+        ]
+      },
+      {
+        title: "Cloud Monitoring & Alerting",
+        description:
+          "Implemented automated monitoring and alerting using Google Cloud Monitoring, Logs Explorer, PromQL, and MQL, improving incident response time by approximately 50%.",
+        technologies: [
           "PromQL",
           "MQL",
-          "Apache Airflow"
-        ],
-        impact: [
-          "Reduced manual monitoring activities by approximately 90%",
-          "Improved incident response time by approximately 50%",
-          "Enabled faster detection of production issues through automated alerts"
-        ]
-      },
-      {
-        title: "Cloud Production Incident Investigation & RCA",
-        role: "Application / Cloud Support",
-        description:
-          "Investigated production issues by analyzing application behavior, cloud logs, infrastructure metrics, and operational data to identify root causes and implement permanent solutions.",
-        technologies: [
-          "Google Kubernetes Engine (GKE)",
-          "BigQuery",
-          "Error Reporting",
-          "Logs Explorer",
-          "ServiceNow",
-          "Jira"
-        ],
-        impact: [
-          "Resolved production incidents within SLA timelines",
-          "Implemented root cause analysis instead of temporary fixes",
-          "Improved system reliability through preventive actions"
+          "Cloud Monitoring",
+          "GCP"
         ]
       }
     ];
@@ -60,62 +38,44 @@ function Projects() {
     return (
       <section
         id="projects"
-        className="bg-slate-950 text-white py-20 px-6"
+        className="bg-slate-900 text-white py-24 px-6"
       >
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
   
-          <h2 className="text-4xl font-bold mb-12">
+          <h2 className="text-4xl font-bold text-center mb-4">
             Featured Projects
           </h2>
   
-          <div className="grid md:grid-cols-3 gap-8">
+          <p className="text-slate-400 text-center max-w-2xl mx-auto mb-16">
+            Some of the solutions and automation projects I've built to improve
+            production support, cloud operations, and incident management.
+          </p>
   
-            {projects.map((project, index) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+  
+            {projects.map((project) => (
               <div
-                key={index}
-                className="bg-slate-900 rounded-xl p-6 border border-slate-800 hover:border-blue-500 transition"
+                key={project.title}
+                className="bg-slate-950 border border-slate-800 rounded-xl p-6 hover:border-blue-500 transition"
               >
-  
-                <h3 className="text-xl font-bold">
+                <h3 className="text-2xl font-semibold mb-4">
                   {project.title}
                 </h3>
   
-                <p className="text-blue-400 mt-2 font-semibold">
-                  {project.role}
-                </p>
-  
-                <p className="text-slate-400 mt-4 text-sm leading-relaxed">
+                <p className="text-slate-400 leading-7">
                   {project.description}
                 </p>
   
-  
-                <h4 className="mt-5 font-semibold">
-                  Technologies
-                </h4>
-  
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {project.technologies.map((tech, i) => (
+                <div className="flex flex-wrap gap-2 mt-6">
+                  {project.technologies.map((tech) => (
                     <span
-                      key={i}
-                      className="bg-slate-800 px-3 py-1 rounded-full text-sm text-slate-300"
+                      key={tech}
+                      className="bg-blue-600/20 text-blue-400 px-3 py-1 rounded-full text-sm"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-  
-  
-                <h4 className="mt-5 font-semibold">
-                  Impact
-                </h4>
-  
-                <ul className="mt-3 text-sm text-slate-400 space-y-2 list-disc list-inside">
-                  {project.impact.map((item, i) => (
-                    <li key={i}>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
   
               </div>
             ))}
