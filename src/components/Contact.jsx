@@ -53,7 +53,7 @@ function Contact() {
         >
 
           <a
-            href={`${import.meta.env.BASE_URL}resume/Kimberly_Sales_Resume.pdf`}
+            href={`${import.meta.env.BASE_URL}resume/resume.pdf`}
             download
             className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 transition px-8 py-4 rounded-xl font-semibold text-lg"
           >
