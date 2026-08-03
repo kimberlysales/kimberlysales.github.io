@@ -1,112 +1,142 @@
 import profile from "../assets/images/profile.jpg";
-import { Download, Mail } from "lucide-react";
+import { motion } from "framer-motion";
 
 function Hero() {
+  const stats = [
+    {
+      value: "6+",
+      label: "Years Combined Experience",
+    },
+    {
+      value: "90%",
+      label: "Manual Monitoring Reduced",
+    },
+    {
+      value: "50%",
+      label: "Faster Incident Response",
+    },
+    {
+      value: "8/week",
+      label: "Ticket Resolution Capacity",
+    },
+  ];
+
   return (
     <section
       id="home"
-      className="min-h-screen bg-slate-950 text-white flex items-center px-6 py-20"
+      className="relative overflow-hidden bg-slate-950 text-white"
     >
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+      {/* Background Glow */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute -top-40 -left-32 h-96 w-96 rounded-full bg-blue-600/10 blur-3xl"></div>
 
-          {/* Left Side */}
-          <div>
-            <p className="text-blue-400 font-semibold uppercase tracking-[0.2em] mb-5">
-              Hello, I'm
-            </p>
+        <div className="absolute bottom-0 right-0 h-[450px] w-[450px] rounded-full bg-blue-500/10 blur-3xl"></div>
+      </div>
 
-            <h1 className="text-5xl md:text-7xl font-extrabold leading-tight">
-              Kimberly
-              <span className="block text-blue-500">
-                B. Sales
-              </span>
-            </h1>
+      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-5 py-20 md:px-6 md:py-24 text-center">
 
-            <h2 className="mt-6 text-xl md:text-2xl font-semibold text-slate-300 leading-relaxed">
-              System Administrator | Cloud Support Engineer | Virtual Assistant | Customer Support
-            </h2>
+        {/* Profile */}
+        <motion.div
+          animate={{
+            y: [0, -10, 0],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="relative mb-10"
+        >
+          <div className="absolute inset-0 rounded-full bg-blue-500 opacity-30 blur-3xl"></div>
 
-            <p className="mt-8 text-lg text-slate-400 leading-8 max-w-xl">
-              System Administrator with experience supporting cloud-based
-              applications on Google Cloud Platform (GCP), specializing in
-              production support, incident management, process automation, and
-              technical troubleshooting. Backed by customer support and virtual
-              assistance experience, I enjoy solving complex technical
-              challenges, streamlining workflows, and delivering reliable
-              solutions that improve both business operations and customer
-              experience.
-            </p>
+          <img
+            src={profile}
+            alt="Kimberly B. Sales"
+            className="relative h-44 w-44 rounded-full border-4 border-blue-500 object-cover shadow-2xl shadow-blue-500/20 sm:h-52 sm:w-52 md:h-64 md:w-64"
+          />
+        </motion.div>
 
-            {/* Buttons */}
-            <div className="mt-10 flex flex-wrap gap-4">
-              <a
-                href="/resume/Kimberly_Sales_Resume.pdf"
-                download
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 transition duration-300 px-6 py-3 rounded-lg font-semibold shadow-lg"
-              >
-                <Download size={20} />
-                Download Resume
-              </a>
+        {/* Name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl font-extrabold leading-tight sm:text-5xl md:text-7xl"
+        >
+          Kimberly B. Sales
+        </motion.h1>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 border border-slate-700 hover:border-blue-500 hover:bg-slate-900 transition duration-300 px-6 py-3 rounded-lg font-semibold"
-              >
-                <Mail size={20} />
-                Contact Me
-              </a>
-            </div>
+        {/* Title */}
+        <motion.h2
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+          className="mt-5 text-xl font-bold text-blue-400 sm:text-2xl md:text-3xl"
+        >
+          System Administrator
+        </motion.h2>
 
-            {/* Technology Stack */}
-            <div className="mt-12">
-              <p className="text-slate-500 uppercase text-sm tracking-widest mb-4">
-                Technologies
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.3 }}
+          className="mt-2 text-base text-slate-300 sm:text-lg"
+        >
+          Cloud Support • Customer Support
+        </motion.p>
+
+        {/* Description */}
+        <motion.p
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mt-8 max-w-3xl px-2 text-base leading-7 text-slate-400 sm:px-0 sm:text-lg sm:leading-8"
+        >
+          System Administrator specializing in Google Cloud Platform (GCP),
+          production operations, automation, and AI-powered solutions.
+          Passionate about improving system reliability, reducing manual
+          operational effort, and delivering stable cloud environments through
+          proactive monitoring and incident management.
+        </motion.p>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="mt-10"
+        >
+          <a
+            href="#projects"
+            className="inline-flex items-center rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold transition hover:bg-blue-700 sm:px-8 sm:py-4 sm:text-base"
+          >
+            View My Projects →
+          </a>
+        </motion.div>
+
+        {/* Stats */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="mt-14 grid w-full max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+        >
+          {stats.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 backdrop-blur transition duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-xl hover:shadow-blue-500/10 md:p-6"
+            >
+              <h3 className="text-3xl font-extrabold text-blue-400 sm:text-4xl">
+                {item.value}
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-slate-300">
+                {item.label}
               </p>
-
-              <div className="flex flex-wrap gap-3">
-                {[
-                  "Google Cloud Platform",
-                  "Google Kubernetes Engine",
-                  "Cloud Monitoring",
-                  "Logs Explorer",
-                  "BigQuery",
-                  "Python",
-                  "Gemini",
-                  "ServiceNow",
-                  "Jira",
-                  "PromQL",
-                  "MQL",
-                  "Automation"
-                ].map((tech) => (
-                  <span
-                    key={tech}
-                    className="bg-slate-900 border border-slate-800 px-4 py-2 rounded-full text-sm text-slate-300 hover:border-blue-500 transition duration-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
             </div>
-          </div>
+          ))}
+        </motion.div>
 
-          {/* Right Side */}
-          <div className="flex justify-center">
-            <div className="relative">
-
-              {/* Blue Glow */}
-              <div className="absolute inset-0 rounded-full bg-blue-600 blur-3xl opacity-20"></div>
-
-              {/* Profile Image */}
-              <img
-                src={profile}
-                alt="Kimberly B. Sales"
-                className="relative w-80 h-80 md:w-96 md:h-96 rounded-full object-cover border-4 border-slate-800 shadow-2xl"
-              />
-            </div>
-          </div>
-
-        </div>
       </div>
     </section>
   );
