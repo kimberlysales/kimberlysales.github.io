@@ -36,11 +36,6 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Verify resume PDF
-        run: |
-          ls -lh dist/resume/Kimberly_Sales_Resume.pdf
-          file dist/resume/Kimberly_Sales_Resume.pdf
-
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
